@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tea Disease Detection</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/quality.css">
 </head>
 <body>
 <header>
@@ -36,6 +37,7 @@
     <h3>Hasil Deteksi</h3>
     <div id="empty" class="empty"><span>🌱</span>Belum ada hasil. Unggah foto daun lalu tekan <b>Detect Disease</b>.</div>
     <div id="res" style="display:none">
+      <div id="qual"></div>
       <div class="diag"><div class="ico" id="rI"></div><div><small>DIAGNOSIS</small><h2 id="rN"></h2><span class="chip" id="rT"></span></div></div>
       <div class="cf"><span>Confidence Score</span><span id="rC"></span></div>
       <div class="bar"><i id="rB"></i></div>

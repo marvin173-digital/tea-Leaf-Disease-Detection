@@ -1,4 +1,5 @@
 import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+import { renderQuality } from "./quality.js";
 
 /* ISI dengan alamat Space Hugging Face-mu, format "username/nama-space" */
 const SPACE = "kryptosX/Backend-Tea-Leaf";
@@ -64,14 +65,15 @@ async function predictRemote(f) {
   }
   client = client || await Client.connect(SPACE);
   const res = await client.predict("/predict", [handle_file(f)]);
-  return { demo: false, probs: res.data[0] };
+  const d = res.data[0]; return { demo: false, probs: d.probabilities || d, quality: d.quality || null };
 }
 $('go').onclick = async () => {
   $('go').disabled = true; $('go').textContent = 'Menganalisis…';
   try {
-    const { demo, probs } = await predictRemote(file);
+    const { demo, probs, quality } = await predictRemote(file);
     $('demo').style.display = demo ? 'block' : 'none';
     show(probs);
+    renderQuality($('qual'), quality);
   } catch (e) { alert('Deteksi gagal: ' + (e.message || e)); }
   $('go').textContent = 'Detect Disease'; $('go').disabled = false;
 };
