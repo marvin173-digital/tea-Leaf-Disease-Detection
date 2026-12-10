@@ -32,6 +32,19 @@ function setFile(f) {
   $('img').src = URL.createObjectURL(f);
   $('pv').style.display = 'block'; $('drop').style.display = 'none'; $('go').disabled = false;
 }
+/* galeri foto contoh */
+const SAMPLES = ["contoh-1.jpg","contoh-2.jpeg","contoh-3.jpeg","contoh-4.jpeg","contoh-5.jpeg","contoh-6.jpeg","contoh-7.jpeg","contoh-8.jpeg","contoh-9.jpeg","contoh-10.jpeg","contoh-11.jpeg"];
+$('gal').innerHTML = SAMPLES.map((n, i) => `<button data-n="${n}" title="Contoh ${i + 1}"><img src="images/${n}" alt="Foto contoh ${i + 1}" loading="lazy"></button>`).join('');
+$('gal').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  try {
+    const r = await fetch('images/' + b.dataset.n);
+    if (!r.ok) throw new Error('foto tidak ditemukan');
+    const blob = await r.blob();
+    setFile(new File([blob], b.dataset.n, { type: blob.type || 'image/jpeg' }));
+    $('gal').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  } catch (err) { alert('Gagal memuat foto contoh: ' + err.message); }
+};
 $('file').onchange = e => setFile(e.target.files[0]);
 $('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
 $('drop').ondragleave = () => $('drop').classList.remove('over');
