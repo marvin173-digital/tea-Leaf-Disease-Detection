@@ -1,6 +1,7 @@
 import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 import { renderQuality } from "./quality.js";
 import { renderGradcam } from "./gradcam.js";
+import { initAssistant } from "./assistant.js";
 
 /* ISI dengan alamat Space Hugging Face-mu, format "username/nama-space" */
 const SPACE = "kryptosX/Backend-Tea-Leaf";
@@ -76,6 +77,7 @@ $('go').onclick = async () => {
     show(probs);
     renderQuality($('qual'), quality);
     renderGradcam($('cam'), gradcam);
+    lastDisease = Object.entries(probs).sort((a, b) => b[1] - a[1])[0][0]; assistant.setDisease(lastDisease);
   } catch (e) { alert('Deteksi gagal: ' + (e.message || e)); }
   $('go').textContent = 'Detect Disease'; $('go').disabled = false;
 };
@@ -128,3 +130,14 @@ $('clrHist').onclick = () => {
   renderHist();
 };
 renderHist();
+
+/* asisten AI tanya-jawab */
+let lastDisease = null;
+const assistant = initAssistant({
+  ask: async (question) => {
+    if (SPACE.startsWith("USERNAME")) throw new Error("alamat Space belum diisi");
+    client = client || await Client.connect(SPACE);
+    const res = await client.predict("/ask", [question, lastDisease || "", mode]);
+    return res.data[0].answer;
+  }
+});

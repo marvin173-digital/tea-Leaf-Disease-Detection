@@ -1,4 +1,4 @@
-"""Titik masuk backend: menghubungkan model, cek kualitas, dan Grad-CAM ke antarmuka Gradio."""
+"""Titik masuk backend: model, cek kualitas, Grad-CAM, dan asisten AI dalam satu antarmuka Gradio."""
 # Di Hugging Face Spaces, paket `spaces` harus diimpor SEBELUM torch menyentuh CUDA.
 try:
     import spaces  # noqa: F401
@@ -7,6 +7,7 @@ except ImportError:  # di laptop paket ini tidak ada, tidak masalah
 
 import gradio as gr
 
+from assistant import ask
 from classifier import predict_probs
 from gradcam import explain
 from quality import check_quality
@@ -31,14 +32,18 @@ def predict(img):
     return {"probabilities": probs, "quality": quality, "gradcam": cam}
 
 
-demo = gr.Interface(
-    fn=predict,
-    inputs=gr.Image(type="pil", label="Foto daun teh"),
-    outputs=gr.JSON(label="Hasil"),
-    api_name="predict",
-    title="Tea Disease Detection API",
-    description="Backend deteksi penyakit daun teh (ConvNeXt-Small) dengan cek kualitas foto dan Grad-CAM.",
-)
+with gr.Blocks(title="Tea Disease Detection API") as demo:
+    gr.Markdown("## Tea Disease Detection API\nEndpoint: `/predict` (foto daun) dan `/ask` (tanya jawab).")
+    with gr.Tab("Deteksi"):
+        img_in = gr.Image(type="pil", label="Foto daun teh")
+        result = gr.JSON(label="Hasil")
+        gr.Button("Deteksi").click(predict, img_in, result, api_name="predict")
+    with gr.Tab("Tanya asisten"):
+        q_in = gr.Textbox(label="Pertanyaan", max_lines=3)
+        d_in = gr.Textbox(label="Penyakit terdeteksi (opsional)")
+        m_in = gr.Radio(["visitor", "staff"], value="visitor", label="Mode")
+        answer = gr.JSON(label="Jawaban")
+        gr.Button("Tanya").click(ask, [q_in, d_in, m_in], answer, api_name="ask")
 
 if __name__ == "__main__":
     demo.launch(ssr_mode=False)

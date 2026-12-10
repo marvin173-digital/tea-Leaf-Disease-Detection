@@ -3,3 +3,4 @@ gradio
 torch
 torchvision
 pillow
+google-genai

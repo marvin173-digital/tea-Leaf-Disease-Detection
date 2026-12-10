@@ -1,0 +1,12 @@
+.asst{margin-top:18px}
+.asst-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.asst-chips button{border:1px solid var(--line);background:#f4f8f1;border-radius:999px;padding:7px 14px;font:600 .8rem system-ui;color:var(--g1);cursor:pointer;text-align:left}
+.asst-chips button:hover{background:#e3efd9}
+.asst-log{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.asst-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.92rem;line-height:1.5;white-space:pre-wrap}
+.asst-msg.user{align-self:flex-end;background:var(--g1);color:#fff;border-bottom-right-radius:4px}
+.asst-msg.bot{align-self:flex-start;background:#eef5e6;border-bottom-left-radius:4px}
+.asst-msg.err{background:#fff3d6;color:#7a5200}
+.asst-row{display:flex;gap:8px}
+.asst-row input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;min-width:0}
+.asst-send{width:auto;margin:0;padding:12px 20px}
