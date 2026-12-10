@@ -1,0 +1,7 @@
+.cam{margin:16px 0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.cam summary{cursor:pointer;font-size:.92rem}
+.cam summary span{margin-left:8px;color:var(--mut);font-size:.8rem}
+.cam img{display:block;width:100%;max-width:320px;margin:12px auto 8px;border-radius:12px}
+.cam-legend{display:flex;align-items:center;gap:8px;max-width:320px;margin:0 auto;font-size:.72rem;color:var(--mut)}
+.cam-legend i{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,#0000b3,#00b3ff,#7fff7f,#ffd000,#ff3000,#800000)}
+.cam-note{font-size:.8rem;color:var(--mut);margin:10px 0 0}
