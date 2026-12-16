@@ -8,7 +8,7 @@ import urllib.request
 from llm_base import LLMError
 
 # Nama persis seperti di `ollama list`, atur lewat variable QWEN_MODEL di Settings Space
-MODEL = os.environ.get("QWEN_MODEL", "qwen2.5:3b")
+MODEL = os.environ.get("QWEN_MODEL", "qwen3.5:4b")
 TIMEOUT = 120  # detik; model lokal di CPU bisa lambat
 
 
@@ -48,10 +48,11 @@ def generate(system_prompt, prompt, json_mode=False):
             body.pop("think")          # model/versi Ollama yang tidak mengenal parameter 'think'
             data = _post(base, body)
     except urllib.error.HTTPError as e:   # harus sebelum URLError (HTTPError adalah turunannya)
+        print("Qwen ditolak:", e.code, "| model:", MODEL)
         if e.code in (502, 503, 504, 530):
             raise LLMError("Qwen sedang offline. Pastikan Ollama dan tunnel menyala di komputer pemilik.")
         raise LLMError(f"Qwen menolak permintaan (kode {e.code}). Cek nama model (QWEN_MODEL) dan tunnel.")
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
         print("Qwen gagal:", repr(e), "| host:", base[-30:], "| model:", MODEL)
         raise LLMError("Qwen sedang offline atau terlalu lama menjawab. Pastikan Ollama dan tunnel menyala.")
 
