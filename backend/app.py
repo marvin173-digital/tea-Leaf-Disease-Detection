@@ -42,8 +42,9 @@ with gr.Blocks(title="Tea Disease Detection API") as demo:
         q_in = gr.Textbox(label="Pertanyaan", max_lines=3)
         d_in = gr.Textbox(label="Penyakit terdeteksi (opsional)")
         m_in = gr.Radio(["visitor", "staff"], value="visitor", label="Mode")
+        model_in = gr.Radio(["gemini", "qwen"], value="gemini", label="Model AI")
         answer = gr.JSON(label="Jawaban")
-        gr.Button("Tanya").click(ask, [q_in, d_in, m_in], answer, api_name="ask")
+        gr.Button("Tanya").click(ask, [q_in, d_in, m_in, model_in], answer, api_name="ask")
 
 if __name__ == "__main__":
     demo.launch(ssr_mode=False)

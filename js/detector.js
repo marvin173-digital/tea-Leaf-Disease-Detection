@@ -134,10 +134,10 @@ renderHist();
 /* asisten AI tanya-jawab */
 let lastDisease = null;
 const assistant = initAssistant({
-  ask: async (question) => {
+  ask: async (question, model) => {
     if (SPACE.startsWith("USERNAME")) throw new Error("alamat Space belum diisi");
     client = client || await Client.connect(SPACE);
-    const res = await client.predict("/ask", [question, lastDisease || "", mode]);
+    const res = await client.predict("/ask", [question, lastDisease || "", mode, model || "gemini"]);
     return res.data[0].answer;
   }
 });
