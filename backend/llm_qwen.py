@@ -12,27 +12,41 @@ MODEL = os.environ.get("QWEN_MODEL", "qwen2.5:3b")
 TIMEOUT = 120  # detik; model lokal di CPU bisa lambat
 
 
-def generate(system_prompt, prompt):
+def _post(base, body):
+    req = urllib.request.Request(
+        base + "/api/chat", data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": "TeaAssistant/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def generate(system_prompt, prompt, json_mode=False):
     base = os.environ.get("OLLAMA_URL", "").strip().rstrip("/")
     if not base:
         raise LLMError("Qwen belum dikonfigurasi (OLLAMA_URL belum diisi di Space).")
 
-    body = json.dumps({
+    body = {
         "model": MODEL,
         "stream": False,
+        "think": False,   # model 'thinking' (mis. Qwen3) jangan menghabiskan token untuk berpikir
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt},
         ],
-        "options": {"temperature": 0.4, "num_ctx": 4096, "num_predict": 600},
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        base + "/api/chat", data=body,
-        headers={"Content-Type": "application/json", "User-Agent": "TeaAssistant/1.0"},
-    )
+        "options": {"temperature": 0.4, "num_ctx": 4096, "num_predict": 1000 if json_mode else 800},
+    }
+    if json_mode:
+        body["format"] = "json"
+
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            data = json.loads(r.read().decode("utf-8"))
+        try:
+            data = _post(base, body)
+        except urllib.error.HTTPError as e:
+            if e.code != 400 or "think" not in body:
+                raise
+            body.pop("think")          # model/versi Ollama yang tidak mengenal parameter 'think'
+            data = _post(base, body)
     except urllib.error.HTTPError as e:   # harus sebelum URLError (HTTPError adalah turunannya)
         if e.code in (502, 503, 504, 530):
             raise LLMError("Qwen sedang offline. Pastikan Ollama dan tunnel menyala di komputer pemilik.")
@@ -40,5 +54,10 @@ def generate(system_prompt, prompt):
     except (urllib.error.URLError, TimeoutError, OSError):
         raise LLMError("Qwen sedang offline atau terlalu lama menjawab. Pastikan Ollama dan tunnel menyala.")
 
-    text = (data.get("message") or {}).get("content", "")
-    return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()   # buang 'pikiran' model Qwen3
+    msg = data.get("message") or {}
+    text = re.sub(r"<think>.*?(</think>|$)", "", msg.get("content", ""), flags=re.S).strip()
+    if not text:
+        # catat penyebabnya di Logs Space (tanpa isi jawaban), lalu beri pesan yang jelas ke pengguna
+        print("Qwen kosong:", {"done_reason": data.get("done_reason"), "ada_thinking": bool(msg.get("thinking")), "model": MODEL})
+        raise LLMError("Qwen tidak menghasilkan jawaban. Coba lagi, atau pilih Gemini.")
+    return text

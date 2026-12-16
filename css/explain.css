@@ -1,0 +1,16 @@
+.aiexp{margin:16px 0;border:1px solid #cfe3bd;border-radius:14px;padding:14px 16px;background:#f6fbf0}
+.aiexp-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.aiexp-h small{font-weight:400;color:var(--mut)}
+.aiexp-model{display:flex;gap:6px}
+.aiexp-model button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:700 .75rem system-ui;color:var(--mut);cursor:pointer}
+.aiexp-model button.on{background:var(--g1);border-color:var(--g1);color:#fff}
+.aiexp-sec h4{margin:12px 0 4px;font-size:.82rem;color:var(--g1);text-transform:uppercase;letter-spacing:.05em}
+.aiexp-sec p,.aiexp-body>div>p{margin:0;font-size:.92rem;line-height:1.55}
+.aiexp-sec ul{margin:0;padding-left:18px;font-size:.92rem;line-height:1.55}
+.aiexp-note{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#fff7e0;color:#7a5200;font-size:.84rem}
+.aiexp-wait{color:var(--mut);font-size:.9rem;margin:0}
+.aiexp-err{background:#fff3d6;color:#7a5200;border-radius:10px;padding:8px 12px;font-size:.84rem;margin:0}
+.aiexp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:.74rem;color:var(--mut)}
+.aiexp-redo{border:0;background:none;color:var(--g1);font:700 .78rem system-ui;cursor:pointer}
+/* setelah penjelasan AI berhasil, penjelasan manual (diseases.js) disembunyikan */
+.ai-on #rA,.ai-on #rS,.ai-on #rF{display:none !important}

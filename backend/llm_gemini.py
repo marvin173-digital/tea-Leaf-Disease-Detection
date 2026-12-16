@@ -18,11 +18,15 @@ def _get_client():
     return _client
 
 
-def generate(system_prompt, prompt):
+def generate(system_prompt, prompt, json_mode=False):
     from google.genai import types
     resp = _get_client().models.generate_content(
         model=MODEL,
         contents=prompt,
-        config=types.GenerateContentConfig(system_instruction=system_prompt, temperature=0.4, max_output_tokens=1024),
+        config=types.GenerateContentConfig(
+            system_instruction=system_prompt, temperature=0.4,
+            max_output_tokens=1500 if json_mode else 1024,
+            response_mime_type="application/json" if json_mode else None,
+        ),
     )
     return (resp.text or "").strip()
