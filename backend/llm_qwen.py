@@ -51,7 +51,8 @@ def generate(system_prompt, prompt, json_mode=False):
         if e.code in (502, 503, 504, 530):
             raise LLMError("Qwen sedang offline. Pastikan Ollama dan tunnel menyala di komputer pemilik.")
         raise LLMError(f"Qwen menolak permintaan (kode {e.code}). Cek nama model (QWEN_MODEL) dan tunnel.")
-    except (urllib.error.URLError, TimeoutError, OSError):
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print("Qwen gagal:", repr(e), "| host:", base[-30:], "| model:", MODEL)
         raise LLMError("Qwen sedang offline atau terlalu lama menjawab. Pastikan Ollama dan tunnel menyala.")
 
     msg = data.get("message") or {}
