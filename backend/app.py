@@ -9,7 +9,7 @@ import gradio as gr
 
 from assistant import ask
 from classifier import predict_probs
-from explainer import explain
+from explainer import explain as explain_ai   # nama dibedakan dari gradcam.explain
 from gradcam import explain
 from quality import check_quality
 from settings import CLASS_NAMES
@@ -51,7 +51,7 @@ with gr.Blocks(title="Tea Disease Detection API") as demo:
         em_in = gr.Radio(["visitor", "staff"], value="visitor", label="Mode")
         emodel_in = gr.Radio(["gemini", "qwen"], value="gemini", label="Model AI")
         eout = gr.JSON(label="Penjelasan")
-        gr.Button("Jelaskan").click(explain, [c_in, em_in, emodel_in], eout, api_name="explain")
+        gr.Button("Jelaskan").click(explain_ai, [c_in, em_in, emodel_in], eout, api_name="explain")
 
 if __name__ == "__main__":
     demo.launch(ssr_mode=False)

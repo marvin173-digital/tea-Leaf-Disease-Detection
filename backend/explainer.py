@@ -1,6 +1,7 @@
 """Penjelasan otomatis hasil deteksi oleh AI (Gemini atau Qwen), dikirim sebagai JSON terstruktur."""
 import json
 import re
+import traceback
 
 import gradio as gr
 
@@ -86,6 +87,16 @@ def _parse(text):
 
 def explain(context_json, mode="visitor", model="gemini"):
     """Input: konteks deteksi (JSON), mode (visitor/staff), model (gemini/qwen)."""
+    try:
+        return _explain(context_json, mode, model)
+    except gr.Error:
+        raise
+    except Exception:
+        traceback.print_exc()   # rincian lengkap muncul di Logs Space
+        raise gr.Error("Penjelasan AI gagal diproses di server. Rinciannya ada di Logs Space.")
+
+
+def _explain(context_json, mode, model):
     disease, conf, alts, issues = _clean_context(context_json)
     peran = "Staf Kedai Teh" if mode == "staff" else "Pengunjung wisata"
     alt_text = ", ".join(f"{n} ({p * 100:.0f}%)" for n, p in alts) or "tidak ada"
