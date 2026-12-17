@@ -1,0 +1,15 @@
+/* petunjuk di foto katalog */
+.dc .top{position:relative}
+.dc .top img{cursor:zoom-in}
+.dc .top:has(img)::after{content:"🔍 Perbesar";position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font:600 .72rem system-ui;padding:4px 10px;border-radius:999px;pointer-events:none}
+
+/* jendela pembesar foto */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(10,18,12,.9);display:flex;flex-direction:column;align-items:center;padding:60px 12px 16px}
+.lb[hidden]{display:none}
+.lb-x{position:absolute;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.1rem;cursor:pointer}
+.lb-stage{flex:1;min-height:0;width:100%;overflow:auto;display:flex;justify-content:center;align-items:center}
+.lb-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.lb.zoom .lb-stage{display:block}
+.lb.zoom .lb-img{max-width:none;max-height:none;width:200%;height:auto;cursor:zoom-out}
+.lb-cap{color:#fff;font:600 .88rem system-ui;margin-top:10px;text-align:center}
+body.lb-open{overflow:hidden}
